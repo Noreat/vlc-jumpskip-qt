@@ -76,7 +76,7 @@ index d26ecb7..54416b8 100644
 +    if ( jumpskipAutoSkip && !isSliding && inputLength > 0 &&
 +         !jumpskipSegments.isEmpty() )
 +    {
-+        double position = pos * inputLength / 1000.0;
++        double position = pos * inputLength;
 +        int index = jumpskipSegmentAt( position );
 +        if ( index < 0 )
 +            jumpskipLastSkipped = -1;
@@ -142,7 +142,7 @@ index d26ecb7..54416b8 100644
 +    if ( !p_input )
 +        return;
 +    const JumpskipSegment &segment = jumpskipSegments.at( index );
-+    var_SetInteger( p_input, "time", (int64_t)( segment.end * 1000.0 ) );
++    var_SetInteger( p_input, "time", (int64_t)( segment.end * 1000000.0 ) );
 +}
 +
 +void SeekSlider::jumpskipPaint( QPainter &painter )
@@ -163,7 +163,7 @@ index d26ecb7..54416b8 100644
 +    painter.save();
 +    painter.setClipRect( groove );
 +    int barHeight = qMax( 3, groove.height() / 3 );
-+    double total = inputLength / 1000.0;
++    double total = inputLength;
 +    for ( int i = 0; i < jumpskipSegments.size(); ++i ) {
 +        const JumpskipSegment &segment = jumpskipSegments.at( i );
 +        double from = qBound( 0.0, segment.start / total, 1.0 );
@@ -206,7 +206,7 @@ index d26ecb7..54416b8 100644
 +
 +    input_thread_t *p_input = THEMIM->getInput();
 +    int64_t time = p_input ? var_GetInteger( p_input, "time" ) : 0;
-+    int index = jumpskipSegmentAt( time / 1000.0 );
++    int index = jumpskipSegmentAt( time / 1000000.0 );
 +
 +    QMenu menu( this );
 +    QAction *skipAction = menu.addAction( index >= 0
